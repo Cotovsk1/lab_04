@@ -1,11 +1,22 @@
 package task1;
 
-
+/**
+ * Demonstrates the Iterator design pattern using a student management system.
+ *
+ * This class shows how different iterators can traverse the same collection
+ * in various orders without exposing the internal structure of the collection.
+ */
 public class Main {
     /**
-     * The main method serves as the entry point for the application. It demonstrates
-     * the functionality of managing a list of students and iterates through the list
-     * in various orders, such as sequentially, alphabetically, and by grades.
+     * The main method serves as the entry point for the application. 
+     * It demonstrates the functionality of managing a list of students 
+     * and iterates through the list in various orders:
+     * <ul>
+     *   <li>Sequential (insertion order)</li>
+     *   <li>Alphabetical (by name)</li>
+     *   <li>Ascending grades</li>
+     *   <li>Descending grades</li>
+     * </ul>
      *
      * @param args the command-line arguments passed to the application
      */

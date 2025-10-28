@@ -1,31 +1,38 @@
 package task2;
 
 /**
- * Клас Context зберігає посилання на об'єкт Strategy.
+ * The Context class maintains a reference to a Strategy object.
  *
- * У ЗАГАЛЬНОМУ ВИГЛЯДІ цей клас завжди називається: Context
+ * In the Strategy design pattern, the Context:
+ * <ul>
+ *   <li>Stores a reference to a Strategy object</li>
+ *   <li>May define an interface for Strategy to access its data</li>
+ *   <li>Delegates algorithm execution to the Strategy object</li>
+ *   <li>Allows runtime strategy changes</li>
+ * </ul>
  *
- * ОСНОВНІ ОБОВ'ЯЗКИ Context:
- * 1. Зберігає посилання на об'єкт Strategy
- * 2. Може визначати інтерфейс для доступу Strategy до своїх даних
- * 3. Делегує виконання алгоритму об'єкту Strategy
+ * Context structure:
+ * <ul>
+ *   <li>strategy: Strategy - reference to current strategy</li>
+ *   <li>setStrategy(Strategy s) - sets the strategy</li>
+ *   <li>contextInterface() - delegates to strategy.algorithmInterface()</li>
+ * </ul>
  *
- * СТРУКТУРА Context:
- * - strategy: Strategy - посилання на поточну стратегію
- * - setStrategy(Strategy s) - встановлення стратегії
- * - contextInterface() - метод, який викликає strategy.algorithmInterface()
+ * General naming: Context
  */
 public class DataTable {
-    // Дані контексту
+    // Context data
     private String title;
     private java.util.Map<String, Double> data;
 
-    // КЛЮЧОВЕ ПОЛЕ: Посилання на Strategy
-    // У загальному вигляді: private Strategy strategy;
+    // KEY FIELD: Reference to Strategy
+    // General form: private Strategy strategy;
     private ChartStrategy chartStrategy;
 
     /**
-     * Конструктор Context
+     * Constructs a DataTable with the specified title.
+     *
+     * @param title the title of the data table
      */
     public DataTable(String title) {
         this.title = title;
@@ -33,11 +40,14 @@ public class DataTable {
     }
 
     /**
-     * КЛЮЧОВИЙ МЕТОД: setStrategy()
-     * У загальному вигляді: void setStrategy(Strategy strategy)
+     * KEY METHOD: Sets or changes the strategy at runtime.
      *
-     * ПРИЗНАЧЕННЯ: Встановлення або зміна стратегії під час виконання
-     * Це дозволяє динамічно змінювати поведінку об'єкта!
+     * General form: void setStrategy(Strategy strategy)
+     *
+     * Purpose: Allows dynamic behavior changes by switching strategies.
+     * This is the core feature of the Strategy pattern - runtime flexibility!
+     *
+     * @param chartStrategy the new chart display strategy
      */
     public void setChartStrategy(ChartStrategy chartStrategy) {
         this.chartStrategy = chartStrategy;
@@ -46,11 +56,14 @@ public class DataTable {
     }
 
     /**
-     * КЛЮЧОВИЙ МЕТОД: contextInterface() або executeStrategy()
-     * У загальному вигляді: void contextInterface()
+     * KEY METHOD: Delegates execution to the Strategy object.
      *
-     * ПРИЗНАЧЕННЯ: Делегує виконання об'єкту Strategy
-     * Context НЕ знає деталей реалізації алгоритму!
+     * General form: void contextInterface()
+     *
+     * Purpose: Delegates algorithm execution to the Strategy.
+     * The Context does NOT know implementation details of the algorithm!
+     * This demonstrates the Open/Closed Principle - open for extension,
+     * closed for modification.
      */
     public void display() {
         if (chartStrategy == null) {
@@ -58,28 +71,51 @@ public class DataTable {
             return;
         }
 
-        // ДЕЛЕГУВАННЯ: Context передає роботу Strategy
-        // У загальному вигляді: strategy.algorithmInterface()
+        // DELEGATION: Context passes work to Strategy
+        // General form: strategy.algorithmInterface()
         chartStrategy.displayChart(this);
     }
 
-    // Методи для роботи з даними
+    /**
+     * Adds data to the table.
+     *
+     * @param label the label for the data entry
+     * @param value the value for the data entry
+     */
     public void addData(String label, double value) {
         data.put(label, value);
     }
 
+    /**
+     * Returns the title of the data table.
+     *
+     * @return the title
+     */
     public String getTitle() {
         return title;
     }
 
+    /**
+     * Returns a copy of the data map.
+     *
+     * @return a map containing the data entries
+     */
     public java.util.Map<String, Double> getData() {
         return new java.util.LinkedHashMap<>(data);
     }
 
+    /**
+     * Clears all data from the table.
+     */
     public void clearData() {
         data.clear();
     }
 
+    /**
+     * Returns the number of data entries.
+     *
+     * @return the size of the data map
+     */
     public int size() {
         return data.size();
     }

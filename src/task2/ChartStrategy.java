@@ -1,20 +1,28 @@
 package task2;
 
 /**
- * Інтерфейс Strategy визначає загальний контракт для всіх алгоритмів.
+ * The Strategy interface defines the common contract for all chart display algorithms.
  *
- * У ЗАГАЛЬНОМУ ВИГЛЯДІ цей інтерфейс називається:
- * - Strategy (основна назва)
- * - AbstractStrategy (альтернативна назва)
+ * In the Strategy design pattern, this interface:
+ * <ul>
+ *   <li>Declares the method common to all supported algorithms</li>
+ *   <li>Allows the Context to call the algorithm through this interface</li>
+ *   <li>Enables interchangeable algorithm implementations</li>
+ * </ul>
  *
- * ПРИЗНАЧЕННЯ:
- * - Оголошує метод, спільний для всіх підтримуваних алгоритмів
- * - Контекст використовує цей інтерфейс для виклику алгоритму
+ * Alternative names: Strategy, AbstractStrategy
  */
 public interface ChartStrategy {
     /**
-     * Метод алгоритму - displayChart()
-     * У загальному вигляді називається: algorithmInterface() або execute()
+     * Displays the chart for the given data table.
+     *
+     * This method represents the algorithm interface that all concrete
+     * strategies must implement. The Context delegates the display logic
+     * to this method.
+     *
+     * Alternative method names: algorithmInterface(), execute()
+     *
+     * @param table the data table to be displayed as a chart
      */
     void displayChart(DataTable table);
 }

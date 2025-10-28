@@ -1,15 +1,38 @@
 package task2;
 
 /**
- * ConcreteStrategy - третя реалізація алгоритму.
+ * ConcreteStrategy implementation that displays data as a line chart.
  *
- * У ЗАГАЛЬНОМУ ВИГЛЯДІ: ConcreteStrategyC
+ * In the Strategy design pattern, this class:
+ * <ul>
+ *   <li>Implements the Strategy interface</li>
+ *   <li>Provides a third algorithm variant for data visualization</li>
+ *   <li>Is fully interchangeable with other concrete strategies</li>
+ * </ul>
  *
- * ВАЖЛИВО: Всі ConcreteStrategy є взаємозамінними!
- * Context може використовувати будь-яку з них без змін у коді.
+ * This strategy visualizes data as a line graph, showing trends
+ * and relationships between data points.
+ *
+ * General naming: ConcreteStrategyC
+ *
+ * Important: All ConcreteStrategy implementations are interchangeable.
+ * The Context can use any of them without code changes.
  */
 public class LineChartStrategy implements ChartStrategy {
 
+    /**
+     * Displays the data table as a line chart.
+     *
+     * The algorithm:
+     * <ol>
+     *   <li>Determines the value range (min and max)</li>
+     *   <li>Creates a vertical scale with multiple levels</li>
+     *   <li>Plots data points at appropriate levels</li>
+     *   <li>Connects points to visualize trends</li>
+     * </ol>
+     *
+     * @param table the data table to display
+     */
     @Override
     public void displayChart(DataTable table) {
         System.out.println("\n╔════════════════════════════════════════════════╗");
@@ -25,7 +48,7 @@ public class LineChartStrategy implements ChartStrategy {
             return;
         }
 
-        // АЛГОРИТМ: Відображення лінійної діаграми
+        // ALGORITHM: Line chart with vertical levels
         double maxValue = data.values().stream()
                 .mapToDouble(Double::doubleValue)
                 .max()

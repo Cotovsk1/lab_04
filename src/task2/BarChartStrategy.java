@@ -1,17 +1,35 @@
 package task2;
 
 /**
- * ConcreteStrategy - реалізує конкретний алгоритм відображення.
+ * ConcreteStrategy implementation that displays data as a bar chart.
  *
- * У ЗАГАЛЬНОМУ ВИГЛЯДІ цей клас називається:
- * - ConcreteStrategyA, ConcreteStrategyB, ConcreteStrategyC...
- * - Або з описовою назвою: FastAlgorithm, SlowAlgorithm, OptimalAlgorithm
+ * In the Strategy design pattern, this class:
+ * <ul>
+ *   <li>Implements the Strategy interface</li>
+ *   <li>Provides a specific algorithm for displaying data</li>
+ *   <li>Is interchangeable with other ConcreteStrategy implementations</li>
+ * </ul>
  *
- * ПРИЗНАЧЕННЯ:
- * - Реалізує алгоритм, використовуючи інтерфейс Strategy
+ * This strategy visualizes data as horizontal bars where the length
+ * of each bar corresponds to the data value.
+ *
+ * General naming: ConcreteStrategyA, ConcreteStrategyB, or descriptive names
+ * like FastAlgorithm, OptimalAlgorithm
  */
 public class BarChartStrategy implements ChartStrategy {
 
+    /**
+     * Displays the data table as a bar chart.
+     *
+     * The algorithm:
+     * <ol>
+     *   <li>Finds the maximum value to scale the bars</li>
+     *   <li>For each data entry, draws a bar proportional to its value</li>
+     *   <li>Displays the value alongside the bar</li>
+     * </ol>
+     *
+     * @param table the data table to display
+     */
     @Override
     public void displayChart(DataTable table) {
         System.out.println("\n╔════════════════════════════════════════════════╗");
@@ -27,7 +45,7 @@ public class BarChartStrategy implements ChartStrategy {
             return;
         }
 
-        // АЛГОРИТМ: Відображення стовпчастої діаграми
+        // ALGORITHM: Bar chart visualization
         double maxValue = data.values().stream()
                 .mapToDouble(Double::doubleValue)
                 .max()

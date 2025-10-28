@@ -1,17 +1,42 @@
 package task2;
 
 /**
- * ConcreteStrategy - ще одна реалізація алгоритму.
+ * ConcreteStrategy implementation that displays data as a pie chart.
  *
- * У ЗАГАЛЬНОМУ ВИГЛЯДІ: ConcreteStrategyB
+ * In the Strategy design pattern, this class:
+ * <ul>
+ *   <li>Implements the Strategy interface</li>
+ *   <li>Provides an alternative algorithm for displaying data</li>
+ *   <li>Can be used interchangeably with other strategies</li>
+ * </ul>
  *
- * Кожна ConcreteStrategy може:
- * - Використовувати різні структури даних
- * - Мати різну складність алгоритму
- * - Бути оптимізованою для різних сценаріїв
+ * This strategy visualizes data as percentage segments of a pie,
+ * showing each entry's proportion of the total.
+ *
+ * Key features of ConcreteStrategy implementations:
+ * <ul>
+ *   <li>Can use different data structures</li>
+ *   <li>May have different algorithmic complexity</li>
+ *   <li>Can be optimized for different scenarios</li>
+ * </ul>
+ *
+ * General naming: ConcreteStrategyB
  */
 public class PieChartStrategy implements ChartStrategy {
 
+    /**
+     * Displays the data table as a pie chart with percentages.
+     *
+     * The algorithm:
+     * <ol>
+     *   <li>Calculates the total sum of all values</li>
+     *   <li>For each entry, computes its percentage of the total</li>
+     *   <li>Visualizes the percentage with symbols</li>
+     *   <li>Displays both percentage and absolute value</li>
+     * </ol>
+     *
+     * @param table the data table to display
+     */
     @Override
     public void displayChart(DataTable table) {
         System.out.println("\n╔════════════════════════════════════════════════╗");
@@ -27,7 +52,7 @@ public class PieChartStrategy implements ChartStrategy {
             return;
         }
 
-        // АЛГОРИТМ: Відображення кругової діаграми
+        // ALGORITHM: Pie chart with percentage visualization
         double total = data.values().stream()
                 .mapToDouble(Double::doubleValue)
                 .sum();

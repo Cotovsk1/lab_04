@@ -1,27 +1,52 @@
 package task2;
 
 /**
- * Клас Client створює конкретний об'єкт Strategy та передає його Context.
+ * The Client class creates concrete Strategy objects and passes them to the Context.
  *
- * У ЗАГАЛЬНОМУ ВИГЛЯДІ цей клас називається: Client
+ * In the Strategy design pattern, the Client:
+ * <ul>
+ *   <li>Creates ConcreteStrategy objects</li>
+ *   <li>Passes them to the Context object</li>
+ *   <li>May change strategies at runtime</li>
+ *   <li>Knows which strategies are available</li>
+ * </ul>
  *
- * ОБОВ'ЯЗКИ Client:
- * - Створює об'єкти ConcreteStrategy
- * - Передає їх об'єкту Context
- * - Може змінювати стратегію під час виконання
+ * This demonstration shows:
+ * <ol>
+ *   <li>Creating different concrete strategies</li>
+ *   <li>Runtime strategy switching</li>
+ *   <li>Using the same context with different strategies</li>
+ *   <li>Dynamic strategy selection based on conditions</li>
+ * </ol>
+ *
+ * General naming: Client
  */
 public class Main {
 
+    /**
+     * Demonstrates the Strategy design pattern with data visualization.
+     *
+     * This method shows:
+     * <ul>
+     *   <li>Creating a Context (DataTable)</li>
+     *   <li>Creating different ConcreteStrategy objects</li>
+     *   <li>Switching strategies at runtime</li>
+     *   <li>Using strategies with different data sets</li>
+     *   <li>Dynamic strategy selection</li>
+     * </ul>
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
 
         printDemoHeader();
 
         // ====================================================================
-        // КРОК 1: Client створює Context
+        // STEP 1: Client creates Context
         // ====================================================================
         DataTable salesTable = new DataTable("Продажі за квартал");
 
-        // Додаємо дані
+        // Add data
         salesTable.addData("Січень", 125.5);
         salesTable.addData("Лютий", 189.3);
         salesTable.addData("Березень", 156.8);
@@ -32,7 +57,7 @@ public class Main {
         System.out.println(" Кількість записів: " + salesTable.size());
 
         // ====================================================================
-        // КРОК 2: Client створює ConcreteStrategyA та встановлює її Context
+        // STEP 2: Client creates ConcreteStrategyA and sets it in Context
         // ====================================================================
         System.out.println("\n" + "=".repeat(60));
         System.out.println("ДЕМОНСТРАЦІЯ 1: ConcreteStrategyA (BarChartStrategy)");
@@ -43,7 +68,7 @@ public class Main {
         salesTable.display();
 
         // ====================================================================
-        // КРОК 3: Client змінює стратегію на ConcreteStrategyB
+        // STEP 3: Client changes strategy to ConcreteStrategyB
         // ====================================================================
         System.out.println("\n" + "=".repeat(60));
         System.out.println("ДЕМОНСТРАЦІЯ 2: ConcreteStrategyB (PieChartStrategy)");
@@ -54,7 +79,7 @@ public class Main {
         salesTable.display();
 
         // ====================================================================
-        // КРОК 4: Client змінює стратегію на ConcreteStrategyC
+        // STEP 4: Client changes strategy to ConcreteStrategyC
         // ====================================================================
         System.out.println("\n" + "=".repeat(60));
         System.out.println("ДЕМОНСТРАЦІЯ 3: ConcreteStrategyC (LineChartStrategy)");
@@ -65,7 +90,7 @@ public class Main {
         salesTable.display();
 
         // ====================================================================
-        // ДЕМОНСТРАЦІЯ 4: Динамічний вибір стратегії
+        // DEMONSTRATION 4: Dynamic strategy selection
         // ====================================================================
         System.out.println("\n" + "=".repeat(60));
         System.out.println("ДЕМОНСТРАЦІЯ 4: Динамічний вибір стратегії");
@@ -81,7 +106,7 @@ public class Main {
         salesTable.display();
 
         // ====================================================================
-        // ДЕМОНСТРАЦІЯ 5: Новий Context з іншими даними
+        // DEMONSTRATION 5: New Context with different data
         // ====================================================================
         System.out.println("\n" + "=".repeat(60));
         System.out.println("ДЕМОНСТРАЦІЯ 5: Новий Context з іншими даними");
@@ -102,7 +127,7 @@ public class Main {
         budgetTable.display();
 
         // ====================================================================
-        // ДЕМОНСТРАЦІЯ 6: Порівняння стратегій
+        // DEMONSTRATION 6: Comparing all strategies
         // ====================================================================
         System.out.println("\n" + "=".repeat(60));
         System.out.println("ДЕМОНСТРАЦІЯ 6: Порівняння всіх стратегій для одних даних");
@@ -124,7 +149,7 @@ public class Main {
             compareTable.setChartStrategy(strategy);
             compareTable.display();
             try {
-                Thread.sleep(500); // Пауза для наочності
+                Thread.sleep(500); // Pause for readability
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -134,9 +159,14 @@ public class Main {
     }
 
     /**
-     * ФАБРИЧНИЙ МЕТОД для створення стратегій
-     * У великих проектах часто використовують Factory Pattern
-     * для створення ConcreteStrategy об'єктів
+     * Factory method for creating strategies.
+     *
+     * In large projects, the Factory Pattern is often used
+     * to create ConcreteStrategy objects. This separates
+     * strategy creation logic from the client code.
+     *
+     * @param name the name of the strategy to create ("bar", "pie", or "line")
+     * @return the created strategy instance
      */
     private static ChartStrategy createStrategy(String name) {
         switch (name.toLowerCase()) {
@@ -151,6 +181,9 @@ public class Main {
         }
     }
 
+    /**
+     * Prints the demonstration header.
+     */
     private static void printDemoHeader() {
         System.out.println("\n╔══════════════════════════════════════════════════════════╗");
         System.out.println("║                                                          ║");
@@ -160,6 +193,9 @@ public class Main {
         System.out.println("╚══════════════════════════════════════════════════════════╝\n");
     }
 
+    /**
+     * Prints the demonstration footer.
+     */
     private static void printFooter() {
         System.out.println("\n╔══════════════════════════════════════════════════════════╗");
         System.out.println("║                  ДЕМОНСТРАЦІЮ ЗАВЕРШЕНО                  ║");
